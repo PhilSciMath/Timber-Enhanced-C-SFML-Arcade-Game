@@ -495,7 +495,7 @@ int main() {
 
                 // Bee height on screen will vary
                 beeHeight = beeHeightDist(rng);
-                beeSprite.setPosition({2000, beeHeight});
+                beeSprite.setPosition({1920, beeHeight});
 
                 // Turn on the Bee
                 beeActive = true;
@@ -515,12 +515,13 @@ int main() {
                     beeDirClock.restart();
                 }
 
-                // Prevents it from disappearing
-                if (beeSprite.getPosition().x < -100 ||
-                    beeSprite.getPosition().x > 2100) {
-                    beeActive = false;
+                // Keeps the bee on screen
+                if (beeSprite.getPosition().x < 0) {
+                    beeSprite.setPosition({1920, beeSprite.getPosition().y});                   
                 }
-
+                if (beeSprite.getPosition().x > 1920) {
+                    beeSprite.setPosition({0, beeSprite.getPosition().y});                    
+                }
                 // Change bee sprites direction accordingly
                 beeSprite.setScale({beeDir < 0 ? -1.0f : 1.0f, 1.0f});
 
